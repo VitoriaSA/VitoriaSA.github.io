@@ -116,6 +116,7 @@ header.nav{animation:grade 6s linear infinite}
 .ct{scroll-snap-type:none;scroll-behavior:auto}.ct img{scroll-snap-align:none}
 
 @media(max-width:860px){.painel{border-radius:0 0 32px 32px;margin-top:-1px;padding:44px 24px 40px}.pola{width:min(250px,70vw);margin:0 auto 22px}.clip{top:20px;right:calc(50% - 17px)}.bri.sh{left:7%;top:24px;width:42px}.bri.sj{display:none}.st{width:38px;right:5%}.tools .w{flex-direction:column;align-items:flex-start;gap:16px}.tools .it{max-width:none}.ic{flex:none;width:100%}.ic span{width:46px;height:46px}.ic img{width:24px;height:24px}}
+.ic .sn img{width:36px;height:auto}@media(max-width:860px){.ic .sn img{width:30px}}
 </style></head><body>
 <header class="nav"><div class="w"><a class="logo" href="#">VSAC</a><svg class="seta" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H236M230 1L236 6L230 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><nav><a href="#sobre">Sobre</a><a href="#experiencia">Experiência</a><a href="#projetos">Projetos</a></nav></div></header>
 <main>
@@ -159,7 +160,7 @@ exp.innerHTML=E.map((e,i)=>`<article class="card${i>3?' mais':''}${e[6]?' colap'
 exp.addEventListener("click",ev=>{const b=ev.target.closest(".tgl");if(!b)return;const c=b.closest(".card");const o=c.classList.toggle("open");b.setAttribute("aria-expanded",o)});
 vt.onclick=()=>{const a=vt.dataset.a!=='1';document.querySelectorAll('.mais').forEach(m=>m.classList.toggle('on',a));vt.dataset.a=a?'1':'';vt.textContent=a?'Ver menos':'Ver todos'};
 const D='https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/';
-ic.innerHTML='<span title="ServiceNow">SN</span>'+[['javascript/javascript-plain','JavaScript'],['angularjs/angularjs-original','AngularJS'],['html5/html5-original','HTML'],['css3/css3-original','CSS'],['bootstrap/bootstrap-original','Bootstrap'],['figma/figma-original','Figma'],['angular/angular-original','Angular'],['typescript/typescript-original','TypeScript'],['python/python-original','Python'],['java/java-original','Java'],['php/php-original','PHP'],['mysql/mysql-original','MySQL']].map(([p,n])=>`<span title="${n}"><img src="${D}${p}.svg" alt="${n}"></span>`).join('');
+ic.innerHTML='<span title="ServiceNow" class="sn"><img src="img/logo-servicenow.png" alt="ServiceNow"></span>'+[['javascript/javascript-plain','JavaScript'],['angularjs/angularjs-original','AngularJS'],['html5/html5-original','HTML'],['css3/css3-original','CSS'],['bootstrap/bootstrap-original','Bootstrap'],['figma/figma-original','Figma'],['angular/angular-original','Angular'],['typescript/typescript-original','TypeScript'],['python/python-original','Python'],['java/java-original','Java'],['php/php-original','PHP'],['mysql/mysql-original','MySQL']].map(([p,n])=>`<span title="${n}"><img src="${D}${p}.svg" alt="${n}"></span>`).join('');
 const pst=document.getElementById('pastas'),pts=pst.querySelectorAll('.ptab');const setP=k=>{pst.dataset.ativo=k;pts.forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k))};pts.forEach(t=>{t.onclick=()=>setP(t.dataset.k)});
 ano.textContent=new Date().getFullYear();
 cp.onclick=async()=>{try{await navigator.clipboard.writeText('vitoria.sacarvalho@gmail.com');cp.textContent='Copiado!'}catch(e){cp.textContent='vitoria.sacarvalho@gmail.com'}setTimeout(()=>cp.textContent='Copiar e-mail',2500)};
